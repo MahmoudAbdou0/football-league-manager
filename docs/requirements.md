@@ -12,7 +12,7 @@ This document describes what the Football League Manager system must do (functio
 
 ### 1.2 Project description
 
-Football League Manager is a C++ console application that helps organize a local football league. The organizer registers teams, players, and referees, the system generates a match schedule without clashes, and after each match the organizer records the result and the system updates the standings table.
+Football League Manager is a C++ console application that helps organize a local football league. Team managers and referees sign up, the organizer approves their accounts, team managers register teams and players, the system generates a match schedule without clashes, and after each match the organizer records the result and the system updates the standings table.
 
 ### 1.3 Problem statement
 
@@ -63,7 +63,7 @@ Priority: **Must** = required for the system to work. **Nice** = optional, only 
 
 ### 2.3 Referee management
 
-- **FR-12 (Must):** The system shall let the organizer add and view referees (name and ID).
+- **FR-12 (Must):** The system shall let the organizer view the list of approved referees (name and ID).
 - **ADDED FR-12a (Must and Nice):** Must: every registered referee is assumed to be available whenever a venue is available. Nice: referees can enter their general availability, for example daily from 4 PM to 10 PM, and dates they are not available; if entered, these are always respected.
 - **FR-13 (Nice):** The system shall let the organizer assign a referee to a match.
 - **ADDED FR-13a (Must):** After generating the schedule, the system shall assign an available referee to every match automatically, preferring the referee with the fewest matches so far. optional: The organizer can then swap a referee by hand (FR-13), with the check in FR-14. If the team keeps assignment by hand only, the system shall at least list the referees who are free and available for the selected match.
@@ -101,7 +101,7 @@ Priority: **Must** = required for the system to work. **Nice** = optional, only 
 - **FR-32 (Must):** The system shall validate every input and show a clear error message instead of failing.
 - **FR-33 (Nice):** The system shall save all data to a file on exit and load it when it starts.
 - **FR-34 (Nice):** The system shall ask the user to select a role (Organizer, Team Manager, Referee) at the start and show only the options for that role.
-- **ADDED FR-34a (Must):** Anyone can sign up for a Team Manager or Referee account. The organizer approves or rejects each account, and an account can’t log in until it is approved. The organizer account exists from the start. Referees who sign up this way are added to the referee list (FR-12).
+- **ADDED FR-34a (Must):** Anyone can sign up for a Team Manager or Referee account. The organizer approves or rejects each account, and an account can’t log in until it is approved. The organizer account exists from the start. Signing up is the only way for a referee to join. Once approved, they are added to the referee list (FR-12).
 
 ## 3. Non-Functional Requirements
 
