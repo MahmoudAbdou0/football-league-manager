@@ -2,7 +2,7 @@
 
 Dec 30, 2026 · @Osama
 
-This document explains the [class diagram](https://claude.ai/artifact/N3dz77NsWfHo5Wi8DEJfnY) and shows how it covers each of the 37 Must requirements in the [requirements document](https://claude.ai/artifact/NpxMcFmFPmA428xD1metjD). Nice requirements are not covered yet.
+This document explains the [class diagram](uml/class-diagram/class-diagram.png) and shows how it covers each of the 37 Must requirements in the [requirements document](requirements.md). Nice requirements are not covered yet.
 
 ## The classes
 
@@ -108,7 +108,7 @@ A new league needs only a name and a start date. It starts with these defaults, 
 | Code | What it’s for | How the diagram addresses it |
 | --- | --- | --- |
 | FR-23 | Record a final score | `League.recordResult()`, `Match.setResult()` |
-| FR-24 | Reject negative scores and unknown matches | `setResult()` checks scores; `recordResult()` looks up `matchId` |
+| FR-24 | Reject negative scores and unknown matches | `setResult()` checks scores; `League.findMatch()` looks up `matchId` |
 | FR-25 | No second result unless edited explicitly | `Match.hasResult()` blocks it; `League.editResult()` is separate |
 | FR-26 | Update standings after each result (3/1/0) | `League.updateStandings()` runs after each record or edit; `Standing.getPoints()` |
 | FR-27 | Sort by points, goal difference, goals scored | `League.getStandings()` returns them sorted |
