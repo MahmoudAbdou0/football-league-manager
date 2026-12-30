@@ -43,6 +43,7 @@ football-league-manager/
 ├── docs/
 │   ├── requirements.md        # idea, functional and non-functional requirements
 │   ├── uml/                   # use case, class, activity (x4), sequence (x2)
+│   ├── menu-layout.md         # console menu screens for each role
 │   └── test-cases.md          # 10 test case designs
 ├── src/
 │   ├── main.cpp
@@ -67,6 +68,7 @@ g++ -std=c++17 src/main.cpp src/models/*.cpp src/services/*.cpp src/ui/*.cpp -o 
 |---|---|
 | Requirements | `docs/requirements.md` |
 | UML diagrams | `docs/uml/` |
+| Console menu layout | `docs/menu-layout.md` |
 | Test cases | `docs/test-cases.md` |
 | Jira board | _add link_ |
 
