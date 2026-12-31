@@ -1,0 +1,221 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="EaMx2rQFWND2b6iS1CAq">
+    <mxGraphModel dx="1896" dy="1331" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-1" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;participant=umlActor;html=1;size=50;verticalLabelPosition=top;verticalAlign=bottom;" value="Organizer" vertex="1">
+          <mxGeometry height="1150" width="30" x="733" y="183.20001220703125" as="geometry" />
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-2" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;size=50;" value=":ConsoleMenu" vertex="1">
+          <mxGeometry height="1150" width="120" x="928" y="183.20001220703125" as="geometry" />
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-3" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;size=50;" value=":League" vertex="1">
+          <mxGeometry height="1150" width="120" x="1208" y="183.20001220703125" as="geometry" />
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-4" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;size=50;" value=":Match" vertex="1">
+          <mxGeometry height="1150" width="120" x="1458" y="183.20001220703125" as="geometry" />
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-5" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;size=50;" value=":Standing" vertex="1">
+          <mxGeometry height="1150" width="120" x="1678" y="183.20001220703125" as="geometry" />
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-6" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;" value="choose &quot;Record result&quot;, matchId">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="748" y="274.20001220703125" as="sourcePoint" />
+            <mxPoint x="988" y="274.20001220703125" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-7" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;" value="findMatch(matchId)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="988" y="309.20001220703125" as="sourcePoint" />
+            <mxPoint x="1268" y="309.20001220703125" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-8" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=60;height=20;fillColor=none;" value="alt" vertex="1">
+          <mxGeometry height="985" width="1145" x="688" y="328.20001220703125" as="geometry" />
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-9" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontStyle=2;" value="[match not found]" vertex="1">
+          <mxGeometry height="20" width="280" x="756" y="328.20001220703125" as="geometry" />
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-10" edge="1" parent="1" style="html=1;endArrow=none;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="688" y="431.20001220703125" as="sourcePoint" />
+            <mxPoint x="1833" y="431.20001220703125" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-11" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontStyle=2;" value="[else: match found]" vertex="1">
+          <mxGeometry height="20" width="250" x="696" y="433.20001220703125" as="geometry" />
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-12" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;" value="not found">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1268" y="367.20001220703125" as="sourcePoint" />
+            <mxPoint x="988" y="367.20001220703125" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-13" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;" value="show error">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="988" y="408.20001220703125" as="sourcePoint" />
+            <mxPoint x="748" y="408.20001220703125" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-14" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;" value="match">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1268" y="461.20001220703125" as="sourcePoint" />
+            <mxPoint x="988" y="461.20001220703125" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-15" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;" value="hasResult()">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="988" y="496.20001220703125" as="sourcePoint" />
+            <mxPoint x="1518" y="496.20001220703125" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-16" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;" value="true / false">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1518" y="525.2000122070312" as="sourcePoint" />
+            <mxPoint x="988" y="525.2000122070312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-17" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=60;height=20;fillColor=none;" value="opt" vertex="1">
+          <mxGeometry height="85" width="580" x="728" y="543.2000122070312" as="geometry" />
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-18" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontStyle=2;" value="[hasResult = true]" vertex="1">
+          <mxGeometry height="20" width="280" x="796" y="543.2000122070312" as="geometry" />
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-19" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;" value="edit this result?">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="988" y="583.2000122070312" as="sourcePoint" />
+            <mxPoint x="748" y="583.2000122070312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-20" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;" value="yes / no">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="748" y="612.2000122070312" as="sourcePoint" />
+            <mxPoint x="988" y="612.2000122070312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-21" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=60;height=20;fillColor=none;" value="alt" vertex="1">
+          <mxGeometry height="668" width="1110" x="708" y="636.2000122070312" as="geometry" />
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-22" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontStyle=2;" value="[already recorded and answer = no]" vertex="1">
+          <mxGeometry height="20" width="280" x="776" y="636.2000122070312" as="geometry" />
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-23" edge="1" parent="1" style="html=1;endArrow=none;dashed=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="708" y="715.2000122070312" as="sourcePoint" />
+            <mxPoint x="1818" y="715.2000122070312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-24" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontStyle=2;" value="[else: new result or edit]" vertex="1">
+          <mxGeometry height="20" width="250" x="716" y="717.2000122070312" as="geometry" />
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-25" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;" value="cancelled, nothing changed">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="988" y="688.2000122070312" as="sourcePoint" />
+            <mxPoint x="748" y="688.2000122070312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-26" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=60;height=20;fillColor=none;" value="loop" vertex="1">
+          <mxGeometry height="122" width="370" x="728" y="743.2000122070312" as="geometry" />
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-27" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontStyle=2;" value="[until both scores are valid]" vertex="1">
+          <mxGeometry height="20" width="280" x="796" y="743.2000122070312" as="geometry" />
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-28" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;" value="ask for scores">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="988" y="781.2000122070312" as="sourcePoint" />
+            <mxPoint x="748" y="781.2000122070312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-29" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;" value="homeGoals, awayGoals">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="748" y="822.2000122070312" as="sourcePoint" />
+            <mxPoint x="988" y="822.2000122070312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-30" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;" value="[invalid] show error">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="988" y="852.2000122070312" as="sourcePoint" />
+            <mxPoint x="748" y="852.2000122070312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-31" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;" value="recordResult() if new, editResult() if edited">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="988" y="880.2000122070312" as="sourcePoint" />
+            <mxPoint x="1268" y="880.2000122070312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-32" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;" value="setResult(homeGoals, awayGoals)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1268" y="915.2000122070312" as="sourcePoint" />
+            <mxPoint x="1518" y="915.2000122070312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-33" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;align=left;verticalAlign=middle;" value="updateStandings()">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1303" y="943.2000122070312" />
+              <mxPoint x="1303" y="968.2000122070312" />
+            </Array>
+            <mxPoint x="1268" y="943.2000122070312" as="sourcePoint" />
+            <mxPoint x="1268" y="968.2000122070312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-34" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;" value="«create» (one per team)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1268" y="1009.2000122070312" as="sourcePoint" />
+            <mxPoint x="1738" y="1009.2000122070312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-35" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=60;height=20;fillColor=none;" value="loop" vertex="1">
+          <mxGeometry height="110" width="640" x="1168" y="1023.2000122070312" as="geometry" />
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-36" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontStyle=2;" value="[for each played match]" vertex="1">
+          <mxGeometry height="20" width="280" x="1236" y="1023.2000122070312" as="geometry" />
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-37" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;" value="home: addResult(homeGoals, awayGoals)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1268" y="1067.2000122070312" as="sourcePoint" />
+            <mxPoint x="1738" y="1067.2000122070312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-38" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;" value="away: addResult(awayGoals, homeGoals)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1268" y="1114.2000122070312" as="sourcePoint" />
+            <mxPoint x="1738" y="1114.2000122070312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-39" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;" value="done">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1268" y="1161.2000122070312" as="sourcePoint" />
+            <mxPoint x="988" y="1161.2000122070312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-40" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;" value="getStandings()">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="988" y="1190.2000122070312" as="sourcePoint" />
+            <mxPoint x="1268" y="1190.2000122070312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-41" edge="1" parent="1" style="html=1;endArrow=block;endFill=1;verticalAlign=bottom;labelBackgroundColor=none;" value="getGoalDifference(), getPoints()">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1268" y="1219.2000122070312" as="sourcePoint" />
+            <mxPoint x="1738" y="1219.2000122070312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-42" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;" value="sorted standings">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1268" y="1254.2000122070312" as="sourcePoint" />
+            <mxPoint x="988" y="1254.2000122070312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="QF5PIRkw5yKUIhtH_Ir4-43" edge="1" parent="1" style="html=1;endArrow=open;dashed=1;verticalAlign=bottom;labelBackgroundColor=none;" value="confirmation + table: P, W, D, L, GF, GA, GD, Pts">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="988" y="1283.2000122070312" as="sourcePoint" />
+            <mxPoint x="748" y="1283.2000122070312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
