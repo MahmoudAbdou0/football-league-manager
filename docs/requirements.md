@@ -56,8 +56,8 @@ Priority: **Must** = required for the system to work. **Nice** = optional, only 
 - **FR-6 (Must):** The system shall let a team manager add a player to a team with a name, a shirt number, and a position.
 - **ADDED FR-6a (Must):** Each player shall have a unique player ID. The system shall reject a player who is already registered in another team of the same league.
 - **FR-7 (Must):** The system shall reject a player whose shirt number is already used in the same team or is outside the range 1 to 99.
-- **FR-8 (Must):** The system shall limit a team to a maximum of 25 players.
-- **FR-9 (Must):** The system shall require a team to have at least 11 players before the schedule is generated.
+- **FR-8 (Must):** The system shall limit a team to the league's maximum number of player (default 8).
+- **FR-9 (Must):** The system shall require a team to have at least the league's minimum number of players (default 5) players before the schedule is generated.
 - **FR-10 (Must):** The system shall let the manager view and remove players from a team.
 - **FR-11 (Nice):** The system shall let the user search for a player or a team by name.
 
