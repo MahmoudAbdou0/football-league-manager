@@ -44,11 +44,12 @@ football-league-manager/
 │   ├── requirements.md        # idea, functional and non-functional requirements
 │   ├── uml/                   # use case, class, activity (x4), sequence (x2)
 │   ├── menu-layout.md         # console menu screens for each role
+│   ├── code-details.md        # rules for all classes and agreed behavior
 │   └── test-cases.md          # 10 test case designs
 ├── src/
 │   ├── main.cpp
-│   ├── models/                # Team, Player, Match, Referee, Venue, League, Standing
-│   ├── services/              # scheduling, standings, validation
+│   ├── models/                # User, Team, Player, Match, Referee, Venue, League, Standing, Date, Time
+│   ├── services/              # LeagueSystem (accounts and the league), Scheduler
 │   └── ui/                    # console menus
 └── tests/
 ```
@@ -69,6 +70,7 @@ g++ -std=c++17 src/main.cpp src/models/*.cpp src/services/*.cpp src/ui/*.cpp -o 
 | Requirements | `docs/requirements.md` |
 | UML diagrams | `docs/uml/` |
 | Console menu layout | `docs/menu-layout.md` |
+| Code rules and agreed behavior | `docs/code-details.md` |
 | Test cases | `docs/test-cases.md` |
 | Jira board | _add link_ |
 
