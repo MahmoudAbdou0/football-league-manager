@@ -16,6 +16,8 @@ public:
     int minutesUntil(const Time& other) const;
 
     // Returns a new time. This one does not change.
+    // Check: the result is on the same day. It never wraps past midnight, so check
+    // minutesUntil() first if a time might not fit, for example 23:50 plus 15.
     Time addMinutes(int minutes) const;
 
     bool isBefore(const Time& other) const;
