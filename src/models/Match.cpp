@@ -2,6 +2,8 @@
 
 #include <stdexcept>
 
+using namespace std;
+
 Match::Match(int round, Team* teamA, Team* teamB, Venue* venue, const Date& date,
              const Time& startTime, const Time& endTime)
     : round(round),
@@ -11,22 +13,26 @@ Match::Match(int round, Team* teamA, Team* teamB, Venue* venue, const Date& date
       teamA(teamA),
       teamB(teamB),
       venue(venue) {
-    // TODO: reject a team playing itself (BR-2).
+    if (teamA == teamB) {
+        throw invalid_argument("A team can't play against itself. Choose two different teams.");
+    }
 }
 
 void Match::setResult(int scoreA, int scoreB) {
-    // TODO
-    throw std::logic_error("Match::setResult() is not written yet");
+    // Check both scores before changing anything, so a rejected result leaves the old one.
+    if (scoreA < 0 || scoreB < 0) {
+        throw invalid_argument("Goals cannot be negative. Enter 0 or more.");
+    }
+    this->scoreA = scoreA;
+    this->scoreB = scoreB;
 }
 
 bool Match::hasResult() const {
-    // TODO
-    throw std::logic_error("Match::hasResult() is not written yet");
+    return scoreA.has_value() && scoreB.has_value();
 }
 
 void Match::setReferee(Referee* referee) {
-    // TODO
-    throw std::logic_error("Match::setReferee() is not written yet");
+    this->referee = referee;
 }
 
 void Match::setId(int id) {
@@ -69,10 +75,10 @@ Referee* Match::getReferee() const {
     return referee;
 }
 
-std::optional<int> Match::getScoreA() const {
+optional<int> Match::getScoreA() const {
     return scoreA;
 }
 
-std::optional<int> Match::getScoreB() const {
+optional<int> Match::getScoreB() const {
     return scoreB;
 }
