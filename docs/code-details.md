@@ -34,7 +34,7 @@ If you need a public method or a class that isn't in the headers, agree on it fi
   1. `League.addPlayer()` checks that the squad is below `maxPlayers` and that the player ID isn't already used in any team.
   2. It then calls `Team.addPlayer()`, which checks that the shirt number is from 1 to 99 and not already used in that team, and adds the player.
 - **Assigning a referee:** `Referee.assignTo(match)` adds the match to the referee's list and also calls `match.setReferee()`, so both sides always agree.
-- **Generating the schedule:** `League.generateSchedule()` creates a `Scheduler` when it needs it. `Scheduler.generate()` calls `checkReady()`, `placeMatches()`, then `assignReferees()`.
+- **Generating the schedule:** `League.generateSchedule()` creates a `Scheduler` when it needs it. `Scheduler.generate()` calls `checkReady()`, `placeMatches()`, then `assignReferees()`. A new match has no ID: once all matches are placed, `placeMatches()` sorts them by date, time and venue, and numbers them with `Match.setId()`.
 
 ## Agreed behavior
 
@@ -46,7 +46,7 @@ The requirements don't settle these points. These answers are agreed, so code th
 | Can the schedule be generated twice? | No. In this version it is generated once, and `generateSchedule()` refuses if a schedule already exists. |
 | Can teams, players, venues or settings change after the schedule is generated? | Teams, venues and settings: no. Players: yes. The maximum always applies, and the minimum is checked only when the schedule is generated. |
 | Can a venue stay open past midnight? | No. The closing time must be later than the opening time on the same day. |
-| Who chooses the IDs? | Users type their own ID at sign-up, and managers type player IDs. Duplicates are rejected. Match IDs are numbered automatically from 1. |
+| Who chooses the IDs? | Users type their own ID at sign-up, and managers type player IDs. Duplicates are rejected. Match IDs are numbered automatically from 1, in date and time order. |
 | Is a player's position free text? | Yes, but it can't be empty. |
 | What do the standings show before any result? | Every team, with zeros. The standings are also updated when a team registers. |
 | How does the organizer log in the first time? | With a fixed ID, `admin`, created at startup. |

@@ -2,10 +2,9 @@
 
 #include <stdexcept>
 
-Match::Match(int id, int round, Team* teamA, Team* teamB, Venue* venue, const Date& date,
+Match::Match(int round, Team* teamA, Team* teamB, Venue* venue, const Date& date,
              const Time& startTime, const Time& endTime)
-    : id(id),
-      round(round),
+    : round(round),
       date(date),
       startTime(startTime),
       endTime(endTime),
@@ -28,6 +27,10 @@ bool Match::hasResult() const {
 void Match::setReferee(Referee* referee) {
     // TODO
     throw std::logic_error("Match::setReferee() is not written yet");
+}
+
+void Match::setId(int id) {
+    this->id = id;
 }
 
 int Match::getId() const {

@@ -13,8 +13,8 @@ class Venue;
 class Match {
 public:
     // Check: teamA and teamB are different teams (BR-2).
-    // The match has no referee and no score yet.
-    Match(int id, int round, Team* teamA, Team* teamB, Venue* venue, const Date& date,
+    // The match has no ID, referee or score yet.
+    Match(int round, Team* teamA, Team* teamB, Venue* venue, const Date& date,
           const Time& startTime, const Time& endTime);
 
     // Replaces any old score. League checks whether that is allowed (FR-25).
@@ -27,6 +27,10 @@ public:
     // Only Referee::assignTo() calls this.
     void setReferee(Referee* referee);
 
+    // Only Scheduler::placeMatches() calls this, after all matches are placed.
+    void setId(int id);
+
+    // 0 only while the schedule is being generated.
     int getId() const;
     int getRound() const;
     Date getDate() const;
@@ -44,7 +48,7 @@ public:
     std::optional<int> getScoreB() const;
 
 private:
-    int id;
+    int id = 0;
     int round;
     Date date;
     Time startTime;

@@ -266,7 +266,7 @@ Choose an option (0-1): _
 
 ### 2.8 Generate match schedule
 
-The system checks everything first and lists all the problems together. Referees are assigned automatically after the matches are placed (FR-13a).
+The schedule can be generated only once, so the system asks for confirmation. It then checks everything and lists all the problems together. Referees are assigned automatically after the matches are placed (FR-13a).
 
 ```
 ================================================================================
@@ -277,6 +277,12 @@ League: Summer Cup     Teams: 4     Venues: 1     Referees: 2
  1. Generate
  0. Back
 --------------------------------------------------------------------------------
+Choose an option (0-1): 1
+
+Generate the schedule? You can't undo this or generate it again. Teams, venues
+and settings can't be changed afterwards.
+ 1. Generate
+ 0. Back without generating
 Choose an option (0-1): 1
 
 Schedule generated: 6 matches in 3 rounds. Every match has a referee.
@@ -291,6 +297,16 @@ If something is missing:
  - Team "Red Eagles" has 3 players. Add at least 2 more (the minimum is 5).
  - No venue has available hours. Add a venue in League setup.
  - No referees are approved. Approve at least one referee.
+Press Enter to continue...
+```
+
+Nothing is saved in this case, so the organizer can fix the problems and try again.
+
+If the schedule already exists, this message is shown instead of the options above:
+
+```
+[Error] The schedule has already been generated, and it can be generated only
+        once. Choose "View schedule" to see it.
 Press Enter to continue...
 ```
 

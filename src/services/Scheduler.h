@@ -31,7 +31,8 @@ private:
     //  - canPlay() is true for both teams
     //  - the venue has no other match at that time (FR-19)
     //  - fewer matches overlap it than there are referees (FR-19b)
-    // Match IDs start at 1.
+    // After placing them all, sorts the matches by date, time and venue, and numbers
+    // them from 1 with Match::setId(). Returns them in that order.
     std::vector<Match*> placeMatches(const League* league);
 
     // False if the team has a match in `placed` that is minRestDays days or fewer
