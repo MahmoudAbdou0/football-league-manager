@@ -15,10 +15,11 @@ enum class Weekday {
 // A calendar date, such as 2027-01-15.
 class Date {
 public:
-    // Check: the date must exist. Reject 2027-02-29, for example.
+    // Check: the date must exist, in the years 1 to 9999. Reject 2027-02-29, for example.
     Date(int year, int month, int day);
 
     // Returns a new date. This one does not change.
+    // Check: the result is in the years 1 to 9999.
     Date addDays(int days) const;
 
     // Days from this date to the other one. Negative if the other one is earlier.
