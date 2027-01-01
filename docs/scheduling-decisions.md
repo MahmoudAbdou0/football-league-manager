@@ -1,8 +1,8 @@
 # Scheduling decisions
 
-**Author:** Lotfy (Scheduling) · **Updated:** Dec 31, 2026 · **Status:** Matches the class diagram frozen on Dec 31, plus two small additions (section 7) to confirm at the review
+**Author:** Lotfy (Scheduling) · **Updated:** Jan 2, 2027 · **Status:** Agreed. Matches the class diagram, the headers in `src/` and [code-details.md](code-details.md)
 
-The [class diagram](uml/class-diagram/class-diagram.png) is final. This file adds the scheduling rules it can't show, so the code and the test cases agree. The [activity diagram](uml/activity/generate-schedule-activity.png) and the [sequence diagram](uml/sequence/generate-schedule-sequence.png) draw the same flow.
+The [class diagram](uml/class-diagram/class-diagram.png), the headers in `src/` and [code-details.md](code-details.md) are final. This file adds the scheduling rules and examples they don't show, so the code and the test cases agree. The [activity diagram](uml/activity/generate-schedule-activity.png) and the [sequence diagram](uml/sequence/generate-schedule-sequence.png) draw the same flow.
 
 ## Summary
 
@@ -10,11 +10,11 @@ The [class diagram](uml/class-diagram/class-diagram.png) is final. This file add
 |---|---|---|---|
 | 1 | What does "2 rest days" mean? | 2 full days with no match between two matches of a team. A team that plays on Friday plays next on Monday at the earliest. | `Scheduler.canPlay()` |
 | 2 | Where do the time slots come from? | On each open day of a venue: from `opensAt`, every match length plus break, as long as the match ends by `closesAt`. | `Venue.getSlots()`, `Date`, `Time` |
-| 3 | What does a match hold? | Two teams (`teamA` is home), a venue, a referee, a date, times and a score. Matches are numbered in date and time order. | `Match` |
+| 3 | What does a match hold? | Two teams (`teamA` is home), a venue, a referee, a date, times and a score. After placing, matches are numbered in date, time and venue order. | `Match`, `Match.setId()` |
 | 4 | How do scheduling and referees connect? | Matches whose times overlap need different referees. The scheduler never overlaps more matches than there are referees, so assigning referees can't fail. | `placeMatches()`, `assignReferees()`, `Referee.isFree()` |
 | 5 | What is checked before generating? | Everything, in one place. One error lists every problem. | `Scheduler.checkReady()` |
 | 6 | Who prints the schedule? | `ConsoleMenu`. The scheduler never prints. | `ConsoleMenu`, `League.getSchedule()` |
-| 7 | Can the organizer generate again? | Yes, until the first result is recorded. After that the schedule is locked. | Needs `League.clearSchedule()` and `Referee.clearMatches()` |
+| 7 | Can the organizer generate again? | No. The schedule is generated only once. After that, teams, venues and settings can't change. | `League.generateSchedule()` |
 
 ---
 
@@ -42,7 +42,7 @@ C++17 has no calendar types, so the class diagram has two small classes:
 
 - **`Date`** (year, month, day): `addDays`, `daysUntil`, `isBefore`, `equals`, `getWeekday`, `toString` (`2027-01-15`). Inside, it works with a day count, so adding days and finding the weekday are simple arithmetic. The constructor rejects a date that doesn't exist, such as 2027-02-29, by throwing.
 - **`Time`** (hour, minute): `minutesUntil`, `addMinutes`, `isBefore`, `toString` (`17:20`). The constructor rejects a time such as 24:00 or 17:60.
-- Lotfy writes both by Jan 2, so everyone can use them.
+- The skeleton has both as stubs. Lotfy writes them first, because the scheduler and the other classes need them.
 
 A venue has its `availableDays` and one time range, `opensAt` to `closesAt`, for all of them.
 
@@ -55,14 +55,14 @@ A venue has its `availableDays` and one time range, `opensAt` to `closesAt`, for
 
 ## 3. What a match holds
 
-`Match` holds its round, date, `startTime`, `endTime` and score, and links to two teams, one venue and one referee.
+`Match` holds its round, date, `startTime`, `endTime` and score, and links to two teams, one venue and one referee. A new match, `Match(round, teamA, teamB, venue, date, startTime, endTime)`, has no ID, referee or score yet.
 
 - **Home and away:** `teamA` is the home team and `teamB` the away team, as in screens 5.1 and 2.10. `scoreA` is always `teamA`'s goals.
-- **Score:** `scoreA` and `scoreB` are empty until a result is recorded. In C++17 they can be `std::optional<int>`. `hasResult()` is true once they are set.
+- **Score:** `scoreA` and `scoreB` are empty until a result is recorded. They are `std::optional<int>` in the code. `hasResult()` is true once they are set.
 - `setResult()` rejects a negative score by throwing (FR-24). `League.recordResult()` refuses a match that already has a result, and `editResult()` replaces it (FR-25).
 - `setReferee()` is called only from `Referee.assignTo()`, so the match and the referee always agree.
-- **Match numbers:** after placing, the matches are sorted by date, time and venue and numbered from 1. The No column in screen 5.1 counts up, and the organizer types that number to record a result (screen 2.10, `League.findMatch()`).
-- **Stable objects (for Osama):** a match points to its teams, venue and referee, and a referee keeps pointers to its matches. `League` should keep these objects at fixed addresses, for example in a `std::vector<std::unique_ptr<Team>>`. Pointers into a plain `std::vector<Team>` break when the vector grows.
+- **Match numbers:** once all matches are placed, `placeMatches()` sorts them by date, time and venue and numbers them from 1 with `Match.setId()`. Only `placeMatches()` calls `setId()`. The No column in screen 5.1 counts up, and the organizer types that number to record a result (screen 2.10, `League.findMatch()`).
+- **Who deletes what:** `League` owns the matches. A match only links to its teams, venue and referee and never deletes them. See the ownership table in [code-details.md](code-details.md).
 
 ---
 
@@ -73,7 +73,7 @@ A venue has its `availableDays` and one time range, `opensAt` to `closesAt`, for
 3. **No referees means no schedule.** `checkReady()` refuses. Without this check, rule 2 would block every slot.
 4. **Assigning (FR-13a):** `assignReferees()` takes the matches in date and time order. For each match it picks, among the referees for whom `isFree(match)` is true, the one with the fewest matches. A tie goes to the referee who comes first in `getReferees()`. It then calls `assignTo(match)`, which checks `isFree()` again (FR-14) and calls `match.setReferee(this)`.
 5. **Assigning can't fail.** Because of rule 2, a free referee always exists, so this step has no error case in the Must version, and the screen can say "Every match has a referee." If the Nice availability feature (FR-12a) is built later, a match can be left without a referee, and the error should name the match.
-6. **Who writes it:** `assignReferees()` is in Lotfy's `Scheduler`, but the assignment logic is Amal's in the team plan. Proposal: Amal writes `Referee` and the body of `assignReferees()`, and Lotfy writes the rest of `Scheduler`.
+6. **Who writes it:** Lotfy writes all of `Scheduler`, including `assignReferees()`. Amal writes `Referee`, whose `isFree()` and `assignTo()` it uses.
 
 With two referees, rule 4 gives the pattern in screen 5.1: Ahmed Sami and Omar Adel take turns.
 
@@ -85,7 +85,6 @@ With two referees, rule 4 gives the pattern in screen 5.1: Ahmed Sami and Omar A
 
 | Check | Requirement | Uses |
 |---|---|---|
-| No results recorded yet | Section 7 | `getSchedule()`, `Match.hasResult()` |
 | At least 2 teams | FR-2 | `getTeams()` |
 | Every team has between `minPlayers` and `maxPlayers` players | FR-9, FR-1b | `Team.getPlayers()` |
 | At least one venue with a usable slot | FR-19c | `getVenues()`, `Venue.getSlots()` |
@@ -102,6 +101,8 @@ The message is the one in the menu layout (screen 2.8). Following NFR-2, it says
 
 - `League.addPlayer()` already enforces the maximum (FR-8). It is checked again here because the organizer can lower `maxPlayers` after players are added.
 - A team below the minimum blocks generation. It is never quietly left out of the schedule.
+- Nothing is saved when `checkReady()` throws, so the organizer can fix the problems and try again.
+- Whether a schedule already exists is checked before this, not by `checkReady()` (section 7).
 
 ---
 
@@ -129,25 +130,16 @@ Last match: 2027-01-21
 
 ---
 
-## 7. Generating again and locking
+## 7. The schedule is generated only once
 
-These are decided and drawn in both diagrams.
+This was agreed by the team and is drawn in both diagrams.
 
-- **Generating again:** until the first result is recorded, the organizer can generate again. The new schedule replaces the old one, and the referees are assigned again.
-- **Locking:** once any match has a result, `checkReady()` refuses with "Results have been recorded, so the schedule is locked and can't be generated again."
-- The old schedule is deleted only after every check passes, so a refused attempt changes nothing.
+- **Once only:** when the organizer chooses Generate match schedule and a schedule already exists, `ConsoleMenu` shows "The schedule has already been generated, and it can be generated only once" instead of the options (screen 2.8). `League.generateSchedule()` also refuses if a schedule exists.
+- **Confirmation:** before generating, `ConsoleMenu` asks the organizer to confirm, because it can't be undone.
+- **After generating:** teams, venues and settings can't change. Players can, and the maximum squad size still applies ([code-details.md](code-details.md)).
+- **If a check fails:** nothing is saved, and the organizer can fix the problems and try again (section 5).
 
-**Two additions to the class diagram.** The team plan says every method in a sequence diagram must be in the class diagram, so these need an OK at today's review:
-
-| Class | Owner | Add | Why |
-|---|---|---|---|
-| `League` | Osama | `+ clearSchedule()` | Deletes every match of the old schedule and tells each referee to forget them. `Scheduler.generate()` calls it after `checkReady()`. |
-| `Referee` | Amal | `+ clearMatches()` | Empties the referee's match list. Without it, `isFree()` would still see the old matches and block referees for matches that no longer exist. |
-
-**Still open** (not in the diagrams):
-
-- Once results exist, should adding teams and changing venues or timing settings be locked too? (Osama, Mahmoud)
-- If teams, venues or timing settings change while a schedule exists, before any result, should the schedule be deleted with a warning? `clearSchedule()` could do it. (Osama, Mahmoud)
+No class diagram change is needed for this. The earlier proposal to generate again, with `League.clearSchedule()` and `Referee.clearMatches()`, is dropped.
 
 ---
 
@@ -155,15 +147,22 @@ These are decided and drawn in both diagrams.
 
 | Part | Who |
 |---|---|
-| `Match`, and `Scheduler` except `assignReferees()` | Lotfy |
-| `Date`, `Time` | Lotfy, by Jan 2 |
-| `Venue.getSlots()`, `League.generateSchedule()`, `clearSchedule()`, `getEndDate()` | Osama |
-| `Referee`, including `clearMatches()`, and the body of `Scheduler.assignReferees()` | Amal (to confirm) |
+| `Match`, and all of `Scheduler`, including `assignReferees()` | Lotfy |
+| `Date`, `Time` | Lotfy, first, because the other classes need them |
+| `Venue.getSlots()`, `League.generateSchedule()`, `getEndDate()` | Osama |
+| `Referee` | Amal |
 | Screens 2.8 and 5.1 | Youssef |
 
-## Changes since the Dec 28 version
+## Changes since earlier versions
 
-The class diagram replaced the earlier proposals:
+Jan 2, 2027:
+
+- The schedule is generated only once, as agreed. Generating again, `clearSchedule()` and `clearMatches()` are dropped, and `checkReady()` no longer checks for recorded results.
+- Matches are numbered with `Match.setId()`, which is now in the class diagram.
+- Who deletes what follows [code-details.md](code-details.md), not the `std::unique_ptr` suggestion.
+- Lotfy writes `Scheduler.assignReferees()`. Amal writes `Referee`.
+
+Dec 31, 2026 (the class diagram replaced the Dec 28 proposals):
 
 - `Date` and `Time` classes, not `int` minutes and an `OpeningHours` struct. A venue has one time range for all its open days.
 - `Match` links to its teams, venue and referee instead of storing IDs. There is no `MatchStatus`; `hasResult()` does that job.
@@ -171,14 +170,3 @@ The class diagram replaced the earlier proposals:
 - `checkReady()` throws one error instead of returning a list. The message still lists every problem.
 - No `ScheduleView`. `ConsoleMenu` prints the schedule.
 - Examples use the class diagram defaults: 15-minute matches, 5-minute breaks, 5 to 8 players.
-
-## Sign-off
-
-Tick your name, or reply in the team chat, by the end of the review on Dec 31.
-
-- [ ] Osama: `League.clearSchedule()` (section 7), stable objects (section 3), the open questions
-- [ ] Amal: `Referee.clearMatches()` (section 7), section 4, and who writes `assignReferees()`
-- [ ] Habiba: section 3 (`teamA` is home, the score)
-- [ ] Mahmoud: section 5, the open questions
-- [ ] Youssef: sections 5 and 6 (they follow the menu layout, so nothing changes there)
-- [ ] Everyone: section 1
