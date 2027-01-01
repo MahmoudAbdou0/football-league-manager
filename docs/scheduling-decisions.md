@@ -73,7 +73,7 @@ A venue has its `availableDays` and one time range, `opensAt` to `closesAt`, for
 3. **No referees means no schedule.** `checkReady()` refuses. Without this check, rule 2 would block every slot.
 4. **Assigning (FR-13a):** `assignReferees()` takes the matches in date and time order. For each match it picks, among the referees for whom `isFree(match)` is true, the one with the fewest matches. A tie goes to the referee who comes first in `getReferees()`. It then calls `assignTo(match)`, which checks `isFree()` again (FR-14) and calls `match.setReferee(this)`.
 5. **Assigning can't fail.** Because of rule 2, a free referee always exists, so this step has no error case in the Must version, and the screen can say "Every match has a referee." If the Nice availability feature (FR-12a) is built later, a match can be left without a referee, and the error should name the match.
-6. **Who writes it:** `assignReferees()` is in Lotfy's `Scheduler`, but the assignment logic is Amal's in the team plan. Proposal: Amal writes `Referee` and the body of `assignReferees()`, and Lotfy writes the rest of `Scheduler`.
+6. **Who writes it:** Lotfy writes all of `Scheduler`, including `assignReferees()`. Amal writes `Referee`, whose `isFree()` and `assignTo()` it uses.
 
 With two referees, rule 4 gives the pattern in screen 5.1: Ahmed Sami and Omar Adel take turns.
 
@@ -147,10 +147,10 @@ No class diagram change is needed for this. The earlier proposal to generate aga
 
 | Part | Who |
 |---|---|
-| `Match`, and `Scheduler` except `assignReferees()` | Lotfy |
+| `Match`, and all of `Scheduler`, including `assignReferees()` | Lotfy |
 | `Date`, `Time` | Lotfy, first, because the other classes need them |
 | `Venue.getSlots()`, `League.generateSchedule()`, `getEndDate()` | Osama |
-| `Referee`, and the body of `Scheduler.assignReferees()` | Amal (to confirm) |
+| `Referee` | Amal |
 | Screens 2.8 and 5.1 | Youssef |
 
 ## Changes since earlier versions
@@ -160,6 +160,7 @@ Jan 2, 2027:
 - The schedule is generated only once, as agreed. Generating again, `clearSchedule()` and `clearMatches()` are dropped, and `checkReady()` no longer checks for recorded results.
 - Matches are numbered with `Match.setId()`, which is now in the class diagram.
 - Who deletes what follows [code-details.md](code-details.md), not the `std::unique_ptr` suggestion.
+- Lotfy writes `Scheduler.assignReferees()`. Amal writes `Referee`.
 
 Dec 31, 2026 (the class diagram replaced the Dec 28 proposals):
 
@@ -169,7 +170,3 @@ Dec 31, 2026 (the class diagram replaced the Dec 28 proposals):
 - `checkReady()` throws one error instead of returning a list. The message still lists every problem.
 - No `ScheduleView`. `ConsoleMenu` prints the schedule.
 - Examples use the class diagram defaults: 15-minute matches, 5-minute breaks, 5 to 8 players.
-
-## Still open
-
-- Who writes the body of `Scheduler.assignReferees()`: Amal, as proposed in section 4, or Lotfy. (Amal, Lotfy)
